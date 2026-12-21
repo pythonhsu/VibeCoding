@@ -74,6 +74,7 @@
 
     const get = id => document.getElementById(id);
 
+    //篩選餐點，條件是價格不超過預算，且若勾選不吃牛就排除
     function eligible() {
       return menu.filter(d =>
         d.price <= get("budget").valueAsNumber &&
@@ -81,7 +82,7 @@
       );
     }
 
-    function refresh() {
+    function refresh() {  //函數起點
       const list = get("list");
       list.replaceChildren();
 
@@ -101,10 +102,11 @@
         };
         list.append(choice);
       }
-    }
+    } //函數終點
 
     get("budget").oninput = refresh;
     get("avoid").onchange = refresh;
+    
     refresh();
   </script>
 </body>

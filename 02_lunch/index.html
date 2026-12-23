@@ -52,6 +52,11 @@
       不吃牛
     </label>
 
+    <label>
+      <input id="vegetarian" type="checkbox">
+      只看素食
+    </label>
+
     <h2>可選餐點</h2>
     <div id="list"></div>
 
@@ -65,20 +70,21 @@
 
   <script>
     const menu = [
-      { name: "雞肉飯", price: 85, beef: false },
-      { name: "蔬菜麵", price: 100, beef: false },
-      { name: "牛肉麵", price: 120, beef: true },
-      { name: "香菇飯", price: 120, beef: false },
-      { name: "烤魚飯", price: 150, beef: false },
+      { name: "雞肉飯", price: 85, beef: false, vegetarian: false },
+      { name: "蔬菜麵", price: 100, beef: false, vegetarian: true },
+      { name: "牛肉麵", price: 120, beef: true, vegetarian: false },
+      { name: "香菇飯", price: 120, beef: false, vegetarian: true },
+      { name: "烤魚飯", price: 150, beef: false, vegetarian: false },
     ];
 
     const get = id => document.getElementById(id);
 
-    //篩選餐點，條件是價格不超過預算，且若勾選不吃牛就排除
+    //篩選餐點，條件是價格不超過預算，且依不吃牛及只看素食設定排除
     function eligible() {
       return menu.filter(d =>
         d.price <= get("budget").valueAsNumber &&
-        !(get("avoid").checked && d.beef)
+        !(get("avoid").checked && d.beef) &&
+        !(get("vegetarian").checked && !d.vegetarian)
       );
     }
 
@@ -106,6 +112,7 @@
 
     get("budget").oninput = refresh;
     get("avoid").onchange = refresh;
+    get("vegetarian").onchange = refresh;
     
     refresh();
   </script>
